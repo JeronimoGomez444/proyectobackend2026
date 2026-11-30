@@ -22,9 +22,39 @@ $env:DB_PASSWORD = "TU_CONTRASENA"
 
 La API queda disponible en `http://localhost:8080`. Hibernate actualiza el esquema según `spring.jpa.hibernate.ddl-auto` de `application.properties`; para entornos con datos importantes, configura migraciones y copias de seguridad antes de modificar el esquema.
 
+## Seguridad (Spring Security)
+
+La API utiliza autenticación **HTTP Basic** con contraseñas codificadas mediante **BCrypt** en [`SecurityConfig.java`](src/main/java/co/edu/autonoma/tracking_envios_api/config/SecurityConfig.java).
+
+### Usuarios de prueba (en memoria)
+
+> Solo para pruebas locales y académicas. En producción las credenciales nunca deben quedar escritas en el código fuente.
+
+| Usuario | Contraseña | Rol |
+|---|---|---|
+| `ana` | `ana123` | `USUARIO` |
+| `operador` | `operador123` | `OPERADOR` |
+| `repartidor` | `repartidor123` | `REPARTIDOR` |
+| `admin` | `admin123` | `ADMIN` |
+
+### Reglas de acceso
+
+| Verbo | Ruta | ¿Quién puede? |
+|---|---|---|
+| `GET` | `/api/estado` | Público (`permitAll`) |
+| `GET` | `/api/envios/*/auditoria-novedades` | Solo `ADMIN` |
+| `GET` | `/api/envios/**` | Público (`permitAll`) |
+| `POST` | `/api/envios` | `OPERADOR` o `ADMIN` |
+| `PUT` | `/api/envios/*/paquete` | `OPERADOR` o `ADMIN` |
+| `PATCH` | `/api/envios/*/estado` | `OPERADOR`, `REPARTIDOR` o `ADMIN` |
+| `POST` | `/api/envios/*/novedades` | `REPARTIDOR` o `ADMIN` |
+| `PATCH` | `/api/novedades/*/estado` | `REPARTIDOR` o `ADMIN` |
+| `DELETE` | `/api/novedades/**` | Solo `ADMIN` |
+| Cualquier otra ruta (ej. `GET /api/usuarios/**`) | `/**` | Autenticado (`authenticated`) |
+
 ## Contratos principales
 
-Las rutas no requieren autenticación en la configuración actual. Para solicitudes JSON usa `Content-Type: application/json`.
+Para solicitudes con cuerpo JSON usa `Content-Type: application/json`, y para rutas protegidas envía el encabezado `Authorization: Basic ...` (en Postman: *Authorization → Basic Auth*).
 
 | Método | Ruta | Comportamiento |
 |---|---|---|
