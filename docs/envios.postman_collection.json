@@ -571,6 +571,353 @@
         }
       },
       "response": []
+    },
+    {
+      "name": "Seguridad (Misión 7)",
+      "item": [
+        {
+          "name": "1 - GET envios (Sin Auth -> 200)",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/envios",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "envios"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "2 - POST envios (Sin Auth -> 401)",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"idOperador\": 1,\r\n  \"paquete\": {\r\n    \"descripcion\": \"Paquete prueba seguridad\",\r\n    \"pesoKg\": 2.5,\r\n    \"altoCm\": 10,\r\n    \"anchoCm\": 20,\r\n    \"largoCm\": 30,\r\n    \"valorDeclarado\": 50000,\r\n    \"fragil\": false\r\n  },\r\n  \"destinatario\": {\r\n    \"nombre\": \"Persona de prueba\",\r\n    \"telefono\": \"3001234567\",\r\n    \"direccionCompleta\": \"Calle 10 # 20-30\",\r\n    \"barrio\": \"Centro\",\r\n    \"ciudad\": \"Bogotá\"\r\n  }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/envios",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "envios"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "3 - POST envios (operador -> 201)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "operador123",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "operador",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"idOperador\": 1,\r\n  \"paquete\": {\r\n    \"descripcion\": \"Paquete prueba seguridad\",\r\n    \"pesoKg\": 2.5,\r\n    \"altoCm\": 10,\r\n    \"anchoCm\": 20,\r\n    \"largoCm\": 30,\r\n    \"valorDeclarado\": 50000,\r\n    \"fragil\": false\r\n  },\r\n  \"destinatario\": {\r\n    \"nombre\": \"Persona de prueba\",\r\n    \"telefono\": \"3001234567\",\r\n    \"direccionCompleta\": \"Calle 10 # 20-30\",\r\n    \"barrio\": \"Centro\",\r\n    \"ciudad\": \"Bogotá\"\r\n  }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/envios",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "envios"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "4 - DELETE novedad (ana -> 403)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "ana123",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "ana",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/novedades/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "novedades",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "5 - DELETE novedad (admin -> 204)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "admin123",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "admin",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/novedades/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "novedades",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "6 - POST envios (clave incorrecta -> 401)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "operador999",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "operador",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"idOperador\": 1,\r\n  \"paquete\": {\r\n    \"descripcion\": \"Paquete prueba seguridad\",\r\n    \"pesoKg\": 2.5,\r\n    \"altoCm\": 10,\r\n    \"anchoCm\": 20,\r\n    \"largoCm\": 30,\r\n    \"valorDeclarado\": 50000,\r\n    \"fragil\": false\r\n  },\r\n  \"destinatario\": {\r\n    \"nombre\": \"Persona de prueba\",\r\n    \"telefono\": \"3001234567\",\r\n    \"direccionCompleta\": \"Calle 10 # 20-30\",\r\n    \"barrio\": \"Centro\",\r\n    \"ciudad\": \"Bogotá\"\r\n  }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/envios",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "envios"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "7 - GET usuarios (ana -> 200)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "ana123",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "ana",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/usuarios",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "usuarios"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "8 - GET auditoria novedades (ana -> 403)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "ana123",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "ana",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/envios/1/auditoria-novedades",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "envios",
+                "1",
+                "auditoria-novedades"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "9 - GET auditoria novedades (admin -> 200)",
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "password",
+                  "value": "admin123",
+                  "type": "string"
+                },
+                {
+                  "key": "username",
+                  "value": "admin",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/envios/1/auditoria-novedades",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "envios",
+                "1",
+                "auditoria-novedades"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
     }
   ]
 }
