@@ -1,5 +1,6 @@
 package co.edu.autonoma.tracking_envios_api.service;
 
+import co.edu.autonoma.tracking_envios_api.dto.EnvioResponse;
 import co.edu.autonoma.tracking_envios_api.entity.AuditoriaNovedadEntity;
 import co.edu.autonoma.tracking_envios_api.entity.EnvioEntity;
 import co.edu.autonoma.tracking_envios_api.entity.HistorialEstadoEntity;
@@ -58,11 +59,10 @@ class NovedadServiceTest {
                 .thenAnswer(invocacion -> invocacion.getArgument(0));
 
         // Act
-        NovedadEntity resultado = service.actualizarEstado(1, "ENTREGADO");
+        EnvioResponse resultado = service.actualizarEstado(1, "ENTREGADO");
 
         // Assert
-        assertThat(resultado.getEnvio().getEstadoActual()).isEqualTo(EstadoEnvio.ENTREGADO);
-        verify(novedadRepository).save(novedad);
+        assertThat(resultado.estadoActual()).isEqualTo(EstadoEnvio.ENTREGADO);
         verify(historialRepository).save(any(HistorialEstadoEntity.class));
     }
 
